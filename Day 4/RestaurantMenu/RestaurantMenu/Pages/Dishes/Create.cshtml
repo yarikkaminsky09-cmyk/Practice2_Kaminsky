@@ -1,0 +1,70 @@
+﻿@page
+@model RestaurantMenu.Pages.Dishes.CreateModel
+@{
+    ViewData["Title"] = "Додати нову страву";
+}
+
+<h1 class="mb-4">Додати нову страву</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" class="card p-4 shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Dish.Name" class="form-label">Назва страви</label>
+                <input asp-for="Dish.Name" class="form-control" placeholder="Наприклад: Бограч закарпатський" />
+                <span asp-validation-for="Dish.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Dish.CategoryName" class="form-label">Категорія</label>
+                <select asp-for="Dish.CategoryName" class="form-select">
+                    <option value="Перші страви">Перші страви</option>
+                    <option value="Гарячі страви">Гарячі страви</option>
+                    <option value="М'ясні страви">М'ясні страви</option>
+                    <option value="Салати">Салати</option>
+                    <option value="Десерти">Десерти</option>
+                    <option value="Напої">Напої</option>
+                </select>
+                <span asp-validation-for="Dish.CategoryName" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Dish.Weight" class="form-label">Вага (г)</label>
+                    <input asp-for="Dish.Weight" type="number" class="form-control" />
+                    <span asp-validation-for="Dish.Weight" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Dish.Price" class="form-label">Ціна (грн)</label>
+                    <input asp-for="Dish.Price" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="Dish.Price" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Dish.CookingTime" class="form-label">Час (хв)</label>
+                    <input asp-for="Dish.CookingTime" type="number" class="form-control" />
+                    <span asp-validation-for="Dish.CookingTime" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Dish.AddedDate" class="form-label">Дата додавання</label>
+                <input asp-for="Dish.AddedDate" type="date" class="form-control" />
+                <span asp-validation-for="Dish.AddedDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="Dish.IsAvailable" class="form-check-input" />
+                <label asp-for="Dish.IsAvailable" class="form-check-label">Є в наявності</label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Зберегти страву</button>
+                <a asp-page="./Index" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
