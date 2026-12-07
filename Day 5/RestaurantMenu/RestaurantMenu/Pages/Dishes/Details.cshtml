@@ -1,0 +1,42 @@
+﻿@page "{id:int}"
+@model RestaurantMenu.Pages.Dishes.DetailsModel
+@{
+    ViewData["Title"] = $"Деталі страви: {Model.Dish.Name}";
+}
+
+<h1 class="mb-4">@Model.Dish.Name</h1>
+
+<div class="card shadow-sm mb-4" style="max-width: 600px;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="badge bg-secondary">@Model.Dish.CategoryName</span>
+        @if (Model.Dish.CookingTime > 30)
+        {
+            <span class="badge bg-warning text-dark">Довге приготування</span>
+        }
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Ідентифікатор (ID):</dt>
+            <dd class="col-sm-7">@Model.Dish.Id</dd>
+
+            <dt class="col-sm-5">Вага порції:</dt>
+            <dd class="col-sm-7">@Model.Dish.Weight г</dd>
+
+            <dt class="col-sm-5">Ціна:</dt>
+            <dd class="col-sm-7 fw-bold text-success">@Model.Dish.Price.ToString("N2") грн</dd>
+
+            <dt class="col-sm-5">Час приготування:</dt>
+            <dd class="col-sm-7">@Model.Dish.CookingTime хв</dd>
+
+            <dt class="col-sm-5">Дата додавання в меню:</dt>
+            <dd class="col-sm-7">@Model.Dish.AddedDate.ToString("dd.MM.yyyy")</dd>
+
+            <dt class="col-sm-5">Наявність:</dt>
+            <dd class="col-sm-7">
+                @(Model.Dish.IsAvailable ? "В наявності" : "Немає в наявності")
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-page="./Index" class="btn btn-secondary">← Повернутися до меню</a>
