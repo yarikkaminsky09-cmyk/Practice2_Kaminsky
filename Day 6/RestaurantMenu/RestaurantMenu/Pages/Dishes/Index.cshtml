@@ -1,0 +1,95 @@
+﻿@page
+@model RestaurantMenu.Pages.Dishes.IndexModel
+@{
+    ViewData["Title"] = "Меню страв";
+    bool isCards = string.Equals(Model.ViewMode, "cards", StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h1 class="page-title mb-0">
+        Меню страв <span class="badge bg-primary fs-6">@Model.Dishes.Count</span>
+    </h1>
+
+    <div class="d-flex gap-2 align-items-center">
+        <a asp-page="./Create" class="btn btn-success">+ Додати страву</a>
+
+        <div class="btn-group" role="group" aria-label="Режим відображення">
+            <a asp-page="./Index" asp-route-ViewMode="table"
+               class="btn @(isCards ? "btn-outline-dark" : "btn-dark")">
+                Таблиця
+            </a>
+            <a asp-page="./Index" asp-route-ViewMode="cards"
+               class="btn @(isCards ? "btn-dark" : "btn-outline-dark")">
+                Картки
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Dishes.Any())
+{
+    <div class="alert alert-info" role="alert">
+        Записів немає.
+    </div>
+}
+else if (isCards)
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var dish in Model.Dishes)
+        {
+            <partial name="_DishCard" model="dish" />
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Назва страви</th>
+                    <th>Категорія</th>
+                    <th class="text-end">Вага (г)</th>
+                    <th class="text-end">Ціна (грн)</th>
+                    <th class="text-end">Час (хв)</th>
+                    <th class="text-center">Дата додавання</th>
+                    <th>Примітка</th>
+                    <th class="text-end">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dish in Model.Dishes)
+                {
+                    bool isLongCooking = dish.CookingTime > 30;
+                    <tr class="@(isLongCooking ? "table-warning" : "")">
+                        <td class="fw-semibold">@dish.Name</td>
+                        <td>@(dish.DishCategory?.Name ?? "Без категорії")</td>
+                        <td class="text-end">@dish.Weight</td>
+                        <td class="text-end fw-bold">@dish.Price.ToString("N2")</td>
+                        <td class="text-end">@dish.CookingTime</td>
+                        <td class="text-center">@dish.AddedDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (isLongCooking)
+                            {
+                                <span class="badge bg-warning text-dark">Довге приготування</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Стандартно</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-page="./Details" asp-route-id="@dish.Id" class="btn btn-sm btn-outline-primary">
+                                Деталі
+                            </a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@dish.Id" class="d-inline"
+                                  onsubmit="return confirm('Видалити страву «@dish.Name»?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

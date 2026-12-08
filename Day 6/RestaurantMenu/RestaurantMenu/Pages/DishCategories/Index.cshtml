@@ -1,0 +1,27 @@
+﻿@page
+@model RestaurantMenu.Pages.DishCategories.IndexModel
+@{
+    ViewData["Title"] = "Категорії страв";
+}
+
+<h1 class="mb-4">Категорії страв</h1>
+
+<table class="table table-striped table-hover align-middle" style="max-width: 700px;">
+    <thead class="table-dark">
+        <tr>
+            <th>Назва категорії</th>
+            <th class="text-end">Порядок сортування</th>
+            <th class="text-end">Кількість страв</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Rows)
+        {
+            <tr>
+                <td class="fw-semibold">@c.Name</td>
+                <td class="text-end">@c.SortOrder</td>
+                <td class="text-end"><span class="badge bg-primary">@c.DishCount</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
