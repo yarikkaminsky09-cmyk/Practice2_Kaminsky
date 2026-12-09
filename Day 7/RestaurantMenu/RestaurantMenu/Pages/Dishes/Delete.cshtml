@@ -1,0 +1,35 @@
+﻿@page "{id:int}"
+@model RestaurantMenu.Pages.Dishes.DeleteModel
+@{
+    ViewData["Title"] = "Видалення страви";
+}
+
+<h1 class="h3 mb-3 text-danger">Видалення страви</h1>
+
+<div class="alert alert-warning" style="max-width: 600px;" role="alert">
+    <strong>Увага!</strong> Ви дійсно бажаєте видалити цю страву? <strong>Цю дію неможливо скасувати.</strong>
+</div>
+
+<div class="card shadow-sm mb-3" style="max-width: 600px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Dish.Name)</dt>
+            <dd class="col-sm-7 fw-bold">@Model.Dish.Name</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Dish.DishCategoryId)</dt>
+            <dd class="col-sm-7">@Model.Dish.DishCategory?.Name</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Dish.Weight)</dt>
+            <dd class="col-sm-7">@Model.Dish.Weight г</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Dish.Price)</dt>
+            <dd class="col-sm-7">@Html.DisplayFor(m => m.Dish.Price)</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post" class="d-flex gap-2">
+    <input type="hidden" asp-for="Dish.Id" />
+    <button type="submit" class="btn btn-danger">Підтвердити видалення</button>
+    <a asp-page="./Index" class="btn btn-outline-secondary">Скасувати</a>
+</form>

@@ -1,0 +1,76 @@
+﻿@page
+@model RestaurantMenu.Pages.Dishes.IndexModel
+@{
+    ViewData["Title"] = "Меню страв";
+    bool isCards = string.Equals(Model.ViewMode, "cards", StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h3 mb-0">Меню страв <span class="badge bg-primary fs-6">@Model.Dishes.Count</span></h1>
+
+    <div class="d-flex gap-2 align-items-center">
+        <a asp-page="Create" class="btn btn-success">+ Додати страву</a>
+
+        <div class="btn-group" role="group">
+            <a asp-page="./Index" asp-route-ViewMode="table" class="btn @(isCards ? "btn-outline-dark" : "btn-dark")">Таблиця</a>
+            <a asp-page="./Index" asp-route-ViewMode="cards" class="btn @(isCards ? "btn-dark" : "btn-outline-dark")">Картки</a>
+        </div>
+    </div>
+</div>
+
+@if (isCards)
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model.Dishes)
+        {
+            <partial name="_DishCard" model="item" />
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Dishes[0].Name)</th>
+                    <th>@Html.DisplayNameFor(m => m.Dishes[0].DishCategoryId)</th>
+                    <th class="text-end">@Html.DisplayNameFor(m => m.Dishes[0].Weight)</th>
+                    <th class="text-end">@Html.DisplayNameFor(m => m.Dishes[0].Price)</th>
+                    <th class="text-end">@Html.DisplayNameFor(m => m.Dishes[0].CookingTime)</th>
+                    <th class="text-center">@Html.DisplayNameFor(m => m.Dishes[0].AddedDate)</th>
+                    <th class="text-center">@Html.DisplayNameFor(m => m.Dishes[0].IsAvailable)</th>
+                    <th class="text-end">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Dishes)
+                {
+                    <tr class="@(!item.IsAvailable ? "table-secondary" : "")">
+                        <td class="fw-semibold">@item.Name</td>
+                        <td>@item.DishCategory?.Name</td>
+                        <td class="text-end">@item.Weight г</td>
+                        <td class="text-end fw-bold">@Html.DisplayFor(_ => item.Price)</td>
+                        <td class="text-end">@item.CookingTime хв</td>
+                        <td class="text-center">@Html.DisplayFor(_ => item.AddedDate)</td>
+                        <td class="text-center">
+                            @if (item.IsAvailable)
+                            {
+                                <span class="badge bg-success">Так</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Немає</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Перегляд</a>
+                            <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                            <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Видалити</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

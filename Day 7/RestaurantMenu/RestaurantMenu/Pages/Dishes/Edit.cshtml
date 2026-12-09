@@ -1,0 +1,70 @@
+﻿@page "{id:int}"
+@model RestaurantMenu.Pages.Dishes.EditModel
+@{
+    ViewData["Title"] = "Редагувати страву";
+}
+
+<h1 class="h3 mb-3">Редагувати страву</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <input type="hidden" asp-for="Dish.Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Dish.Name" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="Dish.Name" class="form-control" />
+                        <span asp-validation-for="Dish.Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Dish.DishCategoryId" class="form-label"></label> <span class="text-danger">*</span>
+                        <select asp-for="Dish.DishCategoryId" asp-items="Model.Categories" class="form-select"></select>
+                        <span asp-validation-for="Dish.DishCategoryId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Dish.Weight" class="form-label"></label> <span class="text-danger">*</span>
+                            <input asp-for="Dish.Weight" class="form-control" />
+                            <span asp-validation-for="Dish.Weight" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Dish.Price" class="form-label"></label> <span class="text-danger">*</span>
+                            <input asp-for="Dish.Price" class="form-control" />
+                            <span asp-validation-for="Dish.Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Dish.CookingTime" class="form-label"></label> <span class="text-danger">*</span>
+                            <input asp-for="Dish.CookingTime" class="form-control" />
+                            <span asp-validation-for="Dish.CookingTime" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Dish.AddedDate" class="form-label"></label>
+                        <input asp-for="Dish.AddedDate" class="form-control" />
+                        <span asp-validation-for="Dish.AddedDate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input asp-for="Dish.IsAvailable" class="form-check-input" />
+                        <label asp-for="Dish.IsAvailable" class="form-check-label"></label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                        <a asp-page="./Index" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
