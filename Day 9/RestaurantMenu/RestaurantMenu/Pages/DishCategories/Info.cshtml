@@ -1,0 +1,23 @@
+﻿@page "{category?}"
+@model RestaurantMenu.Pages.DishCategories.InfoModel
+@{
+    ViewData["Title"] = "Інформація про категорію";
+}
+
+<h1>Категорії страв</h1>
+
+@if (string.IsNullOrEmpty(Model.CategoryName))
+{
+    <div class="alert alert-info">
+        <p><strong>Підказка:</strong> Категорію не вказано. Додайте назву категорії в адресний рядок браузера, наприклад:</p>
+        <ul>
+            <li><a href="/DishCategories/Info/Перші страви">/DishCategories/Info/Перші страви</a></li>
+            <li><a href="/DishCategories/Info/Десерти">/DishCategories/Info/Десерти</a></li>
+        </ul>
+    </div>
+}
+else
+{
+    <p class="lead">Інформація про: <strong>@Model.CategoryName</strong></p>
+    <a class="btn btn-secondary" asp-page="/DishCategories/Info" asp-route-category="">Скинути вибір</a>
+}

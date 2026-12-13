@@ -1,0 +1,33 @@
+﻿@model Dish
+@{
+    bool isLongCooking = Model.CookingTime > 30;
+}
+
+<div class="col">
+    <div class="card h-100 dish-card @(isLongCooking ? "dish-card-long" : "")">
+        <div class="card-header d-flex justify-content-between align-items-center bg-white">
+            <span class="badge bg-secondary">@(Model.DishCategory?.Name ?? "Без категорії")</span>
+            @if (isLongCooking)
+            {
+                <span class="badge bg-warning text-dark">Довге приготування</span>
+            }
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">@Model.Name</h5>
+            <p class="card-text mb-1"><strong>Вага:</strong> @Model.Weight г</p>
+            <p class="card-text mb-1"><strong>Час приготування:</strong> @Model.CookingTime хв</p>
+            <p class="card-text text-muted small mb-0">У меню з: @Model.AddedDate.ToString("dd.MM.yyyy")</p>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+            <span class="fs-5 fw-bold text-success">@Model.Price.ToString("N2") ₴</span>
+            @if (Model.IsAvailable)
+            {
+                <span class="text-success small">● В наявності</span>
+            }
+            else
+            {
+                <span class="text-danger small">● Немає</span>
+            }
+        </div>
+    </div>
+</div>
